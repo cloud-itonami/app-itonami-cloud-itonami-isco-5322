@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CareWorker } from './CareWorker.js';
+import type { Isco5322ConceptNode } from './Isco5322ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AssistRobot {
+export namespace Isco5322CrosswalkEdge {
   export type PropertyKeys =
-    | 'batteryLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastMaintenanceDate'
-    | 'modelCode'
-    | 'serialNumber'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly deployingWorker: $SingleLinkAccessor<CareWorker>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco5322ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatteryLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batteryLevel: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace AssistRobot {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace AssistRobot {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'MappingRelation'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenanceDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ModelCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly modelCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SerialNumber'
+     *   display name: 'TargetConceptCode'
      */
-    readonly serialNumber: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace AssistRobot {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AssistRobot, AssistRobot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5322CrosswalkEdge, Isco5322CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AssistRobot.Props = keyof AssistRobot.Props,
-  > = $Osdk.Instance<AssistRobot, OPTIONS, K>;
+    K extends keyof Isco5322CrosswalkEdge.Props = keyof Isco5322CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco5322CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AssistRobot.Props = keyof AssistRobot.Props,
+    K extends keyof Isco5322CrosswalkEdge.Props = keyof Isco5322CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AssistRobot extends $ObjectTypeDefinition {
+export interface Isco5322CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AssistRobot';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco5322CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AssistRobot.ObjectSet;
-    props: AssistRobot.Props;
-    linksType: AssistRobot.Links;
-    strictProps: AssistRobot.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AssistRobot';
-    description: 'A mobility and lifting-assist robot that supports daily-living tasks during home visits.';
-    displayName: 'Assist Robot';
+    objectSet: Isco5322CrosswalkEdge.ObjectSet;
+    props: Isco5322CrosswalkEdge.Props;
+    linksType: Isco5322CrosswalkEdge.Links;
+    strictProps: Isco5322CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco5322CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-5322 concepts to external registries.';
+    displayName: 'ISCO-5322 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface AssistRobot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deployingWorker: $ObjectMetadata.Link<CareWorker, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco5322ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatteryLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      batteryLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface AssistRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface AssistRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'MappingRelation'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ModelCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      modelCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SerialNumber'
+       *   display name: 'TargetConceptCode'
        */
-      serialNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface AssistRobot extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AssistRobot';
+    rid: 'ri.Isco5322CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AssistRobot = {
+export const Isco5322CrosswalkEdge = {
   type: 'object',
-  apiName: 'AssistRobot',
+  apiName: 'Isco5322CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AssistRobot',
+    rid: 'ri.Isco5322CrosswalkEdge',
   },
-} satisfies AssistRobot & { internalDoNotUseMetadata: { rid: string } } as AssistRobot;
+} satisfies Isco5322CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco5322CrosswalkEdge;

@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CareRecipient } from './CareRecipient.js';
-import type { CareGovernorPolicy } from './CareGovernorPolicy.js';
-import type { SafetyApproval } from './SafetyApproval.js';
+import type { Isco5322SchemeEntry } from './Isco5322SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,40 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CareVisit {
+export namespace Isco5322Receipt {
   export type PropertyKeys =
-    | 'actualEnd'
-    | 'actualStart'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'scheduledStart'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'visitType';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly approvedVisit: $SingleLinkAccessor<SafetyApproval>;
-    readonly governedVisits: CareGovernorPolicy.ObjectSet;
-    readonly visits: CareRecipient.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco5322SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActualEnd'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actualEnd: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ActualStart'
-     */
-    readonly actualStart: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,12 +58,6 @@ export namespace CareVisit {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -84,15 +70,39 @@ export namespace CareVisit {
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'ReceiptId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,41 +118,41 @@ export namespace CareVisit {
     /**
      *   property status: active
      *
-     *   display name: 'VisitType'
+     *   display name: 'VerifiedAt'
      */
-    readonly visitType: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CareVisit, CareVisit.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5322Receipt, Isco5322Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareVisit.Props = keyof CareVisit.Props,
-  > = $Osdk.Instance<CareVisit, OPTIONS, K>;
+    K extends keyof Isco5322Receipt.Props = keyof Isco5322Receipt.Props,
+  > = $Osdk.Instance<Isco5322Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareVisit.Props = keyof CareVisit.Props,
+    K extends keyof Isco5322Receipt.Props = keyof Isco5322Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CareVisit extends $ObjectTypeDefinition {
+export interface Isco5322Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CareVisit';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco5322Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CareVisit.ObjectSet;
-    props: CareVisit.Props;
-    linksType: CareVisit.Links;
-    strictProps: CareVisit.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CareVisit';
-    description: 'A scheduled or completed home visit by a care worker supported by an assist robot.';
-    displayName: 'Care Visit';
+    objectSet: Isco5322Receipt.ObjectSet;
+    props: Isco5322Receipt.Props;
+    linksType: Isco5322Receipt.Links;
+    strictProps: Isco5322Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco5322Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-5322.';
+    displayName: 'ISCO-5322 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,32 +160,24 @@ export interface CareVisit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      approvedVisit: $ObjectMetadata.Link<SafetyApproval, false>;
-      governedVisits: $ObjectMetadata.Link<CareGovernorPolicy, true>;
-      visits: $ObjectMetadata.Link<CareRecipient, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco5322SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActualEnd'
+       *   display name: 'CanonicalTargetId'
        */
-      actualEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ActualStart'
-       */
-      actualStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,12 +193,6 @@ export interface CareVisit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -209,15 +205,39 @@ export interface CareVisit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'OntologyVerificationState'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'ReceiptId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,25 +253,25 @@ export interface CareVisit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VisitType'
+       *   display name: 'VerifiedAt'
        */
-      visitType: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CareVisit';
+    rid: 'ri.Isco5322Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CareVisit = {
+export const Isco5322Receipt = {
   type: 'object',
-  apiName: 'CareVisit',
+  apiName: 'Isco5322Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CareVisit',
+    rid: 'ri.Isco5322Receipt',
   },
-} satisfies CareVisit & { internalDoNotUseMetadata: { rid: string } } as CareVisit;
+} satisfies Isco5322Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco5322Receipt;

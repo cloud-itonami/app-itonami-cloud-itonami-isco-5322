@@ -1,6 +1,6 @@
-export { AssistRobot } from './objects/AssistRobot.js';
-export { CareGovernorPolicy } from './objects/CareGovernorPolicy.js';
-export { CareRecipient } from './objects/CareRecipient.js';
-export { CareVisit } from './objects/CareVisit.js';
-export { CareWorker } from './objects/CareWorker.js';
-export { SafetyApproval } from './objects/SafetyApproval.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco5322ConceptNode } from './objects/Isco5322ConceptNode.js';
+export { Isco5322CrosswalkEdge } from './objects/Isco5322CrosswalkEdge.js';
+export { Isco5322Receipt } from './objects/Isco5322Receipt.js';
+export { Isco5322SchemeEntry } from './objects/Isco5322SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
